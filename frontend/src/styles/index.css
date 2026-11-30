@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+/*
+  AEROLIFE AI design system — premium environmental intelligence.
+  Deep forest green, soft neutrals, restrained accents, WCAG 2.2 AA contrast.
+*/
+@theme {
+  --color-forest-50: #f2f8f5;
+  --color-forest-100: #e0efe8;
+  --color-forest-200: #c2dfd2;
+  --color-forest-300: #96c7b1;
+  --color-forest-400: #63a88c;
+  --color-forest-500: #3f8b70;
+  --color-forest-600: #2d705a;
+  --color-forest-700: #255a4a;
+  --color-forest-800: #1f493d;
+  --color-forest-900: #0b3d2e;
+  --color-forest-950: #062a20;
+
+  --color-air-good: #15803d;
+  --color-air-moderate: #a16207;
+  --color-air-sensitive: #c2410c;
+  --color-air-unhealthy: #b91c1c;
+  --color-air-very-unhealthy: #7e22ce;
+  --color-air-severe: #881337;
+
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --shadow-card: 0 1px 2px rgb(6 42 32 / 0.05), 0 8px 24px -12px rgb(6 42 32 / 0.12);
+  --shadow-raised: 0 2px 4px rgb(6 42 32 / 0.06), 0 16px 40px -16px rgb(6 42 32 / 0.22);
+
+  --animate-fade-in: fade-in 240ms ease-out;
+  --animate-skeleton: skeleton 1.6s ease-in-out infinite;
+}
+
+/* Keyframes live outside @theme so arbitrary animate-[…] utilities work too. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes skeleton {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgb(63 139 112 / 0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgb(11 61 46 / 0.06), transparent 55%),
+      var(--color-forest-50);
+    color: var(--color-forest-950);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* WCAG 2.2 AA: visible focus indicator on every interactive element. */
+  :focus-visible {
+    outline: 3px solid var(--color-forest-600);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-forest-200);
+    color: var(--color-forest-950);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-forest-100 bg-white/90 shadow-card backdrop-blur;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55
+      bg-forest-900 text-white hover:bg-forest-800 active:bg-forest-950;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55
+      border border-forest-200 bg-white text-forest-900 hover:bg-forest-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55
+      text-forest-800 hover:bg-forest-100;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-forest-200 bg-white px-3.5 py-2.5 text-sm text-forest-950
+      placeholder:text-forest-400 focus:border-forest-600 focus:outline-none focus-visible:outline-3;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-forest-700;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

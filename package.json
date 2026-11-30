@@ -1,0 +1,39 @@
+{
+  "name": "aerolife-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AEROLIFE AI — GenAI environmental intelligence and personal air quality assistant",
+  "workspaces": [
+    "packages/shared",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @aerolife/backend",
+    "dev:web": "npm run dev -w @aerolife/frontend",
+    "build": "npm run build -w @aerolife/shared && npm run build -w @aerolife/backend && npm run build -w @aerolife/frontend",
+    "build:shared": "npm run build -w @aerolife/shared",
+    "start": "npm run start -w @aerolife/backend",
+    "test": "npm run test -w @aerolife/backend && npm run test -w @aerolife/frontend",
+    "test:e2e": "npm run test:e2e -w @aerolife/frontend",
+    "typecheck": "npm run typecheck -w @aerolife/shared && npm run typecheck -w @aerolife/backend && npm run typecheck -w @aerolife/frontend",
+    "lint": "eslint . --max-warnings 0",
+    "seed": "npm run seed -w @aerolife/backend",
+    "db:migrate": "npm run db:migrate -w @aerolife/backend",
+    "smoke": "node scripts/smoke.mjs",
+    "format": "prettier --write \"**/*.{ts,tsx,css,md,json,yml,yaml}\" --ignore-path .gitignore"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  }
+}
